@@ -64,15 +64,8 @@ def timeline_entry(entry):
     title = f'<b>{escape(entry["title"])}</b> <time>{escape(entry["year"])}</time>'
     text = f'<p>{escape(entry["text"])}</p>'
     if promotion := entry.get("promotion"):
-        # The words that both titles end with are left out of the earlier one on phones, so that the line fits.
-        old, new = entry["title"].split(), promotion["title"].split()
-        same = 0
-        while same < min(len(old), len(new)) - 1 and old[-1 - same] == new[-1 - same]:
-            same += 1
-        split = len(old) - same
-        repeated = f'<span class="repeated"> {escape(" ".join(old[split:]))}</span>' if same else ""
         title = (f'<span class="current"><b>{escape(promotion["title"])}</b> <time>{escape(promotion["year"])}</time></span> '
-                 f'<span class="earlier"><b>{escape(" ".join(old[:split]))}{repeated}</b> <time>{escape(entry["year"])}</time></span>')
+                 f'<span class="earlier"><b>{escape(entry["title"])}</b> <time>{escape(entry["year"])}</time></span>')
         text = f'<p class="before" aria-hidden="true">{escape(entry["text"])}</p><p class="after">{escape(promotion["text"])}</p>'
     return f'<li><div class="title">{title}</div><div class="texts">{text}</div></li>'
 

@@ -11,7 +11,7 @@ document.documentElement.classList.add("js");
 // fades in above it, until the newest is on top. A promotion does the same within its line: the earlier title
 // moves aside and shrinks, and the new one fades in where it stood.
 
-const FIRST_ENTRY = 15800;   // milliseconds after the page opens, see the sequence in opening.css
+// It starts at --timeline-start, see the sequence in opening.css. All other times are in milliseconds.
 const PAUSE = 2800;          // from one change to the next: raise it for more time to read
 const PROMOTION_PAUSE = 4300;   // the same, before a promotion
 const PUSH = 750;
@@ -27,8 +27,8 @@ function playTimeline(list) {
   }
 
   function playPromotion(entry, current, time) {
-    const [earlier, repeated, before, after] =
-      [".earlier", ".repeated", ".before", ".after"].map((name) => entry.querySelector(name));
+    const [earlier, before, after] =
+      [".earlier", ".before", ".after"].map((name) => entry.querySelector(name));
     const style = getComputedStyle;
     const aside = current.getBoundingClientRect().left - earlier.getBoundingClientRect().left;
     const larger = parseFloat(style(current).fontSize) / parseFloat(style(earlier).fontSize);
@@ -37,7 +37,6 @@ function playTimeline(list) {
       transform: [`translateX(${aside}px) scale(${larger})`, "none"],
       color: [style(current.firstChild).color, style(earlier).color],
     }, time, PUSH);
-    if (repeated) play(repeated, { fontSize: ["1em", style(repeated).fontSize] }, time, PUSH);
     play(before, { opacity: [1, 0], visibility: ["visible", "visible"] }, time, PUSH);
     play(current, { opacity: [0, 1] }, time + PUSH);
     play(after, { opacity: [0, 1] }, time + PUSH);
@@ -49,7 +48,7 @@ function playTimeline(list) {
 
     const top = list.getBoundingClientRect().top;
     const places = [];                                  // when the list moves, and how far up it is then
-    let time = FIRST_ENTRY;
+    let time = parseFloat(getComputedStyle(list).getPropertyValue("--timeline-start")) * 1000;
 
     for (const entry of [...list.children].reverse()) {
       const place = `translateY(${top - entry.getBoundingClientRect().top}px)`;
@@ -65,6 +64,9 @@ function playTimeline(list) {
       }
       time += PAUSE;
     }
+
+    // On an upright phone the texts below wait for this.
+    document.getElementById("home").style.setProperty("--timeline-end", `${places.at(-1).time + PUSH + FADE}ms`);
 
     const duration = places.at(-1).time + PUSH;
     const steps = [{ offset: 0, transform: places[0].place }];
@@ -90,9 +92,7 @@ if (timeline && !calm) playTimeline(timeline);
 
 // Someone who scrolls down early finds the texts below the divider already there.
 addEventListener("scroll", () => {
-  for (const text of document.querySelectorAll(".summary, .short-line, .also")) {
-    text.getAnimations().forEach((movement) => movement.finish());
-  }
+  document.documentElement.classList.add("scrolled");
 }, { once: true, passive: true });
 
 

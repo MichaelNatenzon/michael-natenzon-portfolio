@@ -13,7 +13,7 @@ also = "I've also built countless React websites, hosted them on Linux servers, 
 
 # Newest first. They appear one by one, starting with the last, and each new one pushes the others down.
 # An entry with a promotion shows its own title and text first. Then the promotion pushes the title aside and takes over.
-# Under about 100 characters, a text stays on one line on a computer.
+# Under about 120 characters, a text stays on one line on a computer.
 [[opening.timeline]]
 year = "2026"
 title = "Staff Machine Learning Engineer"
@@ -25,7 +25,7 @@ title = "Senior Data Scientist"
 text = "Built the Python pipelines and datasets underpinning core fraud detection systems (NASDAQ: GEMI)"
 promotion.year = "2023"
 promotion.title = "Staff Data Scientist"
-promotion.text = "Built Python pipelines, then fraud and scam detection preventing millions in losses annually (NASDAQ: GEMI)"
+promotion.text = "Built Python data pipelines and the fraud detection systems using them to prevent millions in losses annually (NASDAQ: GEMI)"
 
 [[opening.timeline]]
 year = "2020"
@@ -35,7 +35,7 @@ text = "Wrote SQL, built dashboards. High-volume hardware manufacturing."
 [[opening.timeline]]
 year = "2019"
 title = "Graduated The Johns Hopkins University"
-text = "BS in Engineering and MBA in Enterprise Risk Management"
+text = "MBA in Enterprise Risk Management and BS in Engineering"
 
 
 # ---------- Expertise ----------
