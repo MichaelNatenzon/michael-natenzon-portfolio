@@ -1,0 +1,202 @@
+/* The home page below the opening: expertise cards, work, projects and education. */
+
+/* Navy sections with a slow glow behind the content. */
+.dark { position: relative; color: #fff; background: var(--navy); }
+.dark > * { position: relative; }
+.dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(38% 46% at 22% 30%, rgba(82, 104, 190, .26), transparent 70%),
+    radial-gradient(34% 40% at 80% 72%, rgba(113, 160, 209, .12), transparent 70%);
+  animation: glow 14s var(--ease-both) infinite alternate;
+}
+@keyframes glow { from { opacity: .45; } to { opacity: 1; } }
+
+/* Blocks rise into place when they come into view (site.js adds both classes). */
+.rise { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+.rise.seen { opacity: 1; transform: none; }
+
+
+/* ---------- Expertise ---------- */
+
+.expertise { margin: auto; }
+@media (min-width: 768px) { .expertise { width: 750px; } }
+@media (min-width: 992px) { .expertise { width: 970px; } }
+@media (min-width: 1200px) { .expertise { width: 1170px; } }
+
+.intro { padding: 65px 15px 10px; text-align: center; }
+.intro h2 { margin: 50px 0 44px; font-size: 36px; }
+.intro p { font-size: 24px; line-height: 28px; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; padding: 60px 0 70px; justify-items: center; }
+.card-slot { display: flex; justify-content: center; width: 100%; }
+
+.card {
+  position: relative;
+  width: 360px;
+  height: 400px;
+  perspective: 1000px;
+  cursor: pointer;
+  transition: transform .5s var(--ease-out), box-shadow .5s;
+}
+.card-inner { position: relative; width: 100%; height: 100%; text-align: center; transform-style: preserve-3d; transition: transform .9s var(--ease-both); }
+.card.turned .card-inner, .back { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 3px 3px 15px #000;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.face img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.front h3 { margin: 0; font-size: 36px; line-height: 1.5; }
+.back { background: rgba(0, 0, 0, .38); font-size: 24px; line-height: 1.2; }
+.back.small-text { font-size: 20px; }
+.back > div { margin: 0 10px; }
+.back p { margin: 0 0 1.2em; }
+.back p:last-child { margin: 0 0 .5rem; }
+
+/* A bright edge that follows the pointer (site.js sets --pointer-x and --pointer-y). */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s;
+  border: 1px solid transparent;
+  background: radial-gradient(260px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), var(--accent), transparent 75%) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+}
+.card:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  .card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -22px rgba(0, 0, 0, .75); }
+  .card:hover::after { opacity: 1; }
+}
+
+@media (max-width: 1200px) {
+  .intro { padding: 40px 0 15px; }
+  .cards { gap: 5px; padding: 40px 0 50px; }
+  .card { width: 300px; }
+}
+@media (max-width: 1000px) {
+  .cards { grid-template-columns: 1fr; gap: 20px; padding: 40px 0 30px; }
+  .card { width: 100%; }
+}
+@media (max-width: 768px) {
+  .intro { padding: 40px 30px 0; }
+  .intro h2 { margin: 0 0 30px; }
+  .cards { gap: 30px; padding: 50px 15px; }
+  .card { height: 300px; }
+  .back { font-size: 19px; }
+  .back.small-text { font-size: 17px; }
+}
+@media (max-width: 540px) { .intro p { font-size: 18px; line-height: 22px; } }
+@media (max-width: 360px) { .back, .back.small-text { font-size: 15px; } }
+
+
+/* ---------- Accordions ----------
+   Native <details>, one open at a time; the other entries step aside while one is open.
+   They work without JavaScript; site.js makes them open and close softly. */
+
+.column { width: 90%; margin: auto; }
+@media (min-width: 768px) { .column { width: 750px; } }
+@media (min-width: 992px) { .column { width: 80%; } }
+@media (min-width: 1400px) { .column { width: 1140px; } }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 60px 0 45px; }
+.dark .pair { padding-bottom: 70px; }
+
+.accordion > h2 { margin: 0; padding: 10px 0 20px; font-size: 30px; line-height: 34px; }
+.dark .accordion > h2 { padding: 20px 0 35px; font-size: 22px; line-height: 26px; }
+.accordion h2 b { display: block; margin-top: 3px; }
+
+.accordion details { overflow: hidden; border-bottom: 1px solid var(--hairline); }
+.dark details { border-color: rgba(255, 255, 255, .75); }
+.accordion details:not([open]), .accordion details.closing {
+  transition: opacity .45s, visibility .45s, border-color .45s;
+}
+/* --row is the exact height of the entry, set by site.js, which also moves the heights. */
+.accordion details:not([open]) { max-height: var(--row, 110px); }
+.accordion:has(details[open]:not(.closing)) details:not([open]) { max-height: 0; opacity: 0; visibility: hidden; border-color: transparent; }
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 1rem 1.25rem;
+  list-style: none;
+  color: #000;
+  cursor: pointer;
+  transition: padding .45s var(--ease-out);
+}
+.dark .accordion summary { color: #fff; }
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; }
+.accordion summary span { display: block; font-weight: 400; }
+.dark .accordion summary h3 { font-size: 22px; font-weight: 400; line-height: 28px; }
+
+/* The arrow: two sides of a small square, turned. */
+.accordion summary::after {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: -6px 4px 0 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform .5s var(--ease-out), margin .5s var(--ease-out), border-color .3s;
+}
+.accordion details[open]:not(.closing) summary::after { margin-top: 6px; transform: rotate(225deg); }
+@media (hover: hover) {
+  .accordion summary:hover { padding-left: 1.6rem; }
+  .accordion summary:hover::after { border-color: var(--accent); }
+}
+
+.fold { overflow: hidden; }
+.fold-text { padding: 1rem 1.25rem; line-height: 30px; border-top: 1px solid var(--hairline); }
+.dark .fold-text { border-color: #fff; }
+.fold-text a { text-decoration: underline; text-underline-offset: 3px; }
+.dates { display: block; margin-top: 20px; font-size: 14px; }
+
+
+/* ---------- Links below the accordions ---------- */
+
+.document-link { margin: 0; padding: 0 20px 50px; text-align: center; font-size: 30px; line-height: 34px; }
+.document-link a, .profiles a {
+  padding-bottom: 4px;
+  background: linear-gradient(var(--underline, var(--navy)) 0 0) 50% 100% / 0 1px no-repeat;
+  transition: background-size .6s var(--ease-out);
+}
+.dark .document-link { --underline: var(--accent); }      /* navy would not show on navy */
+.document-link a:hover, .profiles a:hover { background-size: 100% 1px; }
+
+.document-link:has(+ .profiles) { padding-bottom: 16px; }
+.profiles { display: flex; justify-content: center; margin: 0; padding-bottom: 46px; font-size: 15px; letter-spacing: .03em; color: var(--muted); }
+.profiles .divider { width: 1px; height: .8em; margin: .4em 14px 0; background: #b9bdc9; }
+
+@media (max-width: 1130px) { .pair { grid-template-columns: 1fr; padding-left: 20px; padding-right: 20px; } }
+@media (max-width: 768px) { .pair { padding-top: 30px; padding-bottom: 20px; } }
+@media (max-width: 540px) {
+  .pair { gap: 36px; padding: 30px 0 0; }
+  .dark .pair { padding-bottom: 0; }
+  .accordion > h2, .dark .accordion > h2 { padding: 0 0 20px; font-size: 22px; text-align: center; }
+  .document-link { padding: 20px 20px 25px; font-size: 22px; }
+  .profiles { padding-bottom: 30px; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .dark::before { animation: none; }
+  .card, .card::after, .card-inner, .accordion details, .accordion summary, .accordion summary::after { transition: none !important; }
+}

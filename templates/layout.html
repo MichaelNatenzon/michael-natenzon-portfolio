@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<meta name="author" content="$name">
+$indexing
+<meta property="og:type" content="website">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$url">
+<meta property="og:image" content="$portrait">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12162b">
+<link rel="icon" href="/favicon.ico">
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="$css">
+<script type="application/ld+json">$facts</script>
+$scripts
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+
+<nav class="menu" aria-label="Main">
+  <a href="/#home">$menu_home</a>
+  <a href="/#experience">$menu_experience</a>
+  <a href="$resume_url" target="_blank">$menu_resume</a>
+</nav>
+
+<main id="content">
+$body
+</main>
+
+<footer>
+  <div>$rights © $year</div>
+  <div><a href="mailto:$email?subject=Website%20Contact%20Form">$email</a></div>
+  <div class="verify-link"><a href="/verify/">Signed release: check this site</a></div>
+</footer>
+
+</body>
+</html>

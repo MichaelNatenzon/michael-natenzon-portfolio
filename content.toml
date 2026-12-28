@@ -1,0 +1,301 @@
+# All text on the site. Edit, then run: python3 build.py
+# "text" fields may hold simple HTML such as links; everything else is plain text.
+
+
+# ---------- Opening ----------
+
+[opening]
+greeting = "Hello,"
+statement = ["I build software,", "the data pipes behind it,", "and the AI running on top"]
+subtitle = "Data Systems and Machine Learning for Fraud Prevention"
+summary = "I turn data into pipelines, dashboards and trained machine learning models that help people and businesses adapt faster in today's rapidly evolving markets"
+also = "I've also built countless React websites, hosted them on Linux servers, and self-developed a multi-harness, browser-based agentic AI development environment"
+
+# Newest first. They appear one by one, starting with the last, and each new one pushes the others down.
+# An entry with a promotion shows its own title and text first. Then the promotion pushes the title aside and takes over.
+# Under about 100 characters, a text stays on one line on a computer.
+[[opening.timeline]]
+year = "2026"
+title = "Staff Machine Learning Engineer"
+text = "Trained and deployed machine learning models that reduced monthly ACH fraud losses by 70% (GEMI)"
+
+[[opening.timeline]]
+year = "2021"
+title = "Senior Data Scientist"
+text = "Built the Python pipelines and datasets underpinning core fraud detection systems (NASDAQ: GEMI)"
+promotion.year = "2023"
+promotion.title = "Staff Data Scientist"
+promotion.text = "Built Python pipelines, then fraud and scam detection preventing millions in losses annually (NASDAQ: GEMI)"
+
+[[opening.timeline]]
+year = "2020"
+title = "Data Scientist"
+text = "Wrote SQL, built dashboards. High-volume hardware manufacturing."
+
+[[opening.timeline]]
+year = "2019"
+title = "Graduated The Johns Hopkins University"
+text = "BS in Engineering and MBA in Enterprise Risk Management"
+
+
+# ---------- Expertise ----------
+
+[expertise]
+title = "My Expertise"
+text = "Is in helping managers, directors, and executives leverage their organization's data to make informed decisions and build robust systems that improve bottom line metrics. From creating models that prevented millions of dollars in fraud losses at a crypto exchange, to building a 9-figure manufacturing company's first dashboard infrastructure for C-Suite executives, my work product has consistently delivered significant and measurable results across organizations."
+
+[[expertise.cards]]
+image = "experience-statistics.jpg"
+title = "AI"
+small_text = true
+text = [
+  "Leveraged AI models and coding harnesses (Claude Code, Codex, and Pi) to accelerate the timeline for building a machine learning model aimed at fraud detection",
+  "Built an ADE (agentic development environment) from scratch to accelerate personal project development and beautify the cross-provider agentic development experience",
+]
+
+[[expertise.cards]]
+image = "experience-visualizations.jpg"
+title = "Business Intelligence"
+text = [
+  "Developed over 75 dashboards end-to-end across sales, marketing, customer support, fraud and manufacturing",
+  "Leveraged advanced PowerBI and Looker features to build interactive dashboards with what-if analyses, click-through links, and dynamic time-scales",
+]
+
+[[expertise.cards]]
+image = "experience-api_ingestion.jpg"
+title = "Data"
+small_text = true
+text = [
+  "Structured data and then conducted statistical analyses to find opportunities that prevented fraud losses, helped sunset loss-generating products, and led to new features to improve the customer experience",
+  "Integrated DataBricks and Keyvault with Azure SQL. Then built and managed SQL/Python ETL pipelines in DataBricks to ingest and structure data",
+]
+
+
+# ---------- Work ----------
+
+[[jobs]]
+title = "Staff Machine Learning Engineer"
+subtitle = "Gemini - NASDAQ-Traded Crypto Exchange"
+dates = "May 2026 – Present"
+text = "Trained and deployed machine learning models that reduced monthly ACH fraud losses by 70%."
+
+[[jobs]]
+title = "Staff Data Scientist"
+subtitle = "Gemini - NASDAQ-Traded Crypto Exchange"
+dates = "September 2023 – May 2026"
+text = "Built SQL/Python based proactive fraud detection tools that have prevented $20 million in fraud losses to Gemini and its customers. Owned the initiatives from inception through development, testing, deployment, and monitoring."
+
+[[jobs]]
+title = "Senior Data Scientist"
+subtitle = "Gemini - Digital Assets Exchange"
+dates = "July 2021 – September 2023"
+text = "Built critical Looker dashboards for loss reconciliation, customer support ticket reduction, fraud detection rule monitoring, and on-chain scam exposure review. Owned these projects from data ingestion through structuring and visualization."
+
+[[jobs]]
+title = "Data Scientist"
+subtitle = "X-Lab (Department) in Manufacturing"
+dates = "March 2020 – July 2021"
+text = "Built the company's first in-depth sales reporting dashboards - now being used by C-Suite executives to understand performance trends among sales reps, product lines, territories, and wholesale customers."
+
+[[jobs]]
+title = "Data Scientist"
+subtitle = "Signal Processing Lab - Johns Hopkins"
+dates = "June 2016 – December 2016"
+text = "Optimized the data cleansing and analysis process for researchers exploring brain-to-computer interfaces by organizing and leading a team that built a Python-based, EEG (electroencephalogram) brain signal processing pipeline."
+
+
+# ---------- Personal projects ----------
+
+[[projects]]
+title = "Agentic AI Development Environment"
+subtitle = "The beautiful way to develop with AI"
+dates = "March 2026 – Present"
+text = "Created a browser-based, agentic AI development environment to combine harnesses' development capabilities into a unified, beautiful, window-based web view experience. Unified development across Claude Code (Anthropic), Codex (OpenAI), Antigravity (Google), Grok (xAI) and Pi (OpenRouter) harnesses to develop cleaner, more manageable, multi-model vetted software through an easy-on-the-eyes website."
+
+[[projects]]
+title = "Automate Me"
+subtitle = "React App for Goal and Habit Tracking"
+dates = "June 2022 – July 2023"
+text = "Wrote the (Javascript) React frontend and (Python) Flask / SQL backend for an app that leverages NFC to make tracking progress towards goals as simple as tapping your phone to a sticker."
+
+[[projects]]
+title = "Blockchain Activity Reconciliation"
+subtitle = "Python Program to Reconcile Transactions Across Blockchains"
+dates = "January 2021 – September 2021"
+text = "Leveraged APIs from Coinbase, Gemini, Binance, SolScan, BscScan, Etherscan, and Blockchair to turn BTC, ETH, SOL, ADA, DOT, and BSC wallet address inputs into an (excel doc) reconciliation of transactions, fees, gains, and losses - all priced in USD."
+
+[[projects]]
+title = "Investment Review Dashboards"
+subtitle = "Consolidating Data Across Platforms"
+dates = "June 2020 – December 2020"
+text = "Streamed data out of broker and Yahoo Finance APIs into SQL databases that powered real-time, highly customized investment discovery and review PowerBI dashboards."
+
+[[projects]]
+title = "Website Development"
+subtitle = "Local Businesses and County Organizations"
+dates = ""
+text = '''
+The high-school side hustle: built websites for CPAs,
+<a href="https://www.mathacademynj.com/">after school enrichment programs</a>,
+a county-wide counseling organization,
+<a href="https://www.matthewbmanagement.com/">financial service professionals</a>,
+and <a href="https://www.ldcna.com/">landscapers</a>.'''
+
+
+# ---------- Education ----------
+
+[[schools]]
+university = "Johns Hopkins University"
+name = "Carey Business School"
+
+[[schools.subjects]]
+title = "Corporate Governance"
+dates = "August 2017 – May 2019"
+courses = [
+  "Ethical Leadership",
+  "Governance and Accountability",
+  "Negotiation",
+  "Power and Politics",
+]
+
+[[schools.subjects]]
+title = "Data Science"
+dates = "August 2017 – May 2019"
+courses = [
+  "Business Analytics",
+  "Big Data Machine Learning",
+  "Data Analytics",
+  "Data Science and Business Intelligence",
+  "Quantitative Methods",
+]
+
+[[schools.subjects]]
+title = "Management"
+dates = "August 2017 – May 2019"
+courses = [
+  "Effective Management",
+  "Managerial Decisions",
+  "Management of Technology/Operations",
+  "Managing Complex Projects",
+  "Organizational Problems",
+  "Strategic Communication",
+]
+
+[[schools.subjects]]
+title = "Entrepreneurship"
+dates = "August 2017 – May 2019"
+courses = [
+  "Entrepreneurial Ventures",
+  "New Product Development",
+  "Discovery to Market",
+  "Innovation For Humanity",
+]
+
+[[schools.subjects]]
+title = "Marketing"
+dates = "August 2017 – May 2019"
+courses = [
+  "People and Markets",
+  "Competitive Strategy",
+]
+
+[[schools.subjects]]
+title = "Finance"
+dates = "August 2017 – May 2019"
+courses = [
+  "Financial Modeling and Valuation",
+  "Financial Resources I",
+  "Financial Resources II",
+]
+
+[[schools]]
+university = "Johns Hopkins University"
+name = "Whiting School of Engineering"
+
+[[schools.subjects]]
+title = "Materials Engineering"
+dates = "August 2014 – May 2019"
+courses = [
+  "Bio/Electrical/Mechanical Properties of Materials and Lab",
+  "Thermodynamics, Kinetics and Phase Transformations",
+  "How Advances in Materials Science Shape the World",
+  "Structure of Materials",
+]
+
+[[schools.subjects]]
+title = "NanoTechnology"
+dates = "August 2014 – May 2019"
+courses = [
+  "Characterization of Materials",
+  "Chemistry of NanoMaterials",
+  "Micro/Nano Structured Materials and Devices",
+  "NanoMaterials Lab",
+  "NanoWire Research",
+  "Senior Design Capstone Project",
+]
+
+[[schools.subjects]]
+title = "Mathematics"
+dates = "August 2014 – May 2019"
+courses = [
+  "Calculus I",
+  "Calculus II",
+  "Calculus III",
+  "NanoMaterials Lab",
+  "Linear Algebra and Differential Equations",
+  "Probability and Statistics",
+]
+
+[[schools.subjects]]
+title = "Computational Engineering"
+dates = "August 2014 – May 2019"
+courses = [
+  "Computation and Programming for Engineers",
+  "Gigantic Calculators for Materials Engineering",
+  "Neurological Data Design",
+  "Neural Network Modeling",
+]
+
+[[schools.subjects]]
+title = "Chemistry and Physics"
+dates = "August 2014 – May 2019"
+courses = [
+  "Chemistry Lab I & II",
+  "Materials Chemistry",
+  "Organic Chemistry I & II",
+  "Organic Chemistry Lab I & II",
+  "Physics I & II",
+  "Physics Lab I & II",
+]
+
+[[schools.subjects]]
+title = "Professional Courses"
+dates = "August 2014 – May 2019"
+courses = [
+  "Culture of the Engineering Profession",
+  "Leadership and Management in Engineering",
+  "Professional Communication for Science, Business, and Industry",
+]
+
+
+# ---------- Links, menu and footer ----------
+
+[documents]
+resume = { file = "MichaelNatenzon_Resume.pdf", link = "Click Here for a Resume" }
+courses = { file = "MichaelNatenzon_CurriculumVitae.pdf", link = "Click Here for a Complete Course Overview" }
+
+[menu]
+home = "Home"
+experience = "My Experience"
+resume = "Resume"
+
+[footer]
+rights = "All Rights Reserved"
+email = "Michael@MichaelNatenzon.com"
+
+
+# ---------- Search results and link previews ----------
+
+[search]
+title = "Michael Natenzon | Staff Machine Learning Engineer"
+description = "I build software, the data pipes behind it, and the AI running on top. Data systems and machine learning for fraud prevention. Johns Hopkins engineer and MBA."

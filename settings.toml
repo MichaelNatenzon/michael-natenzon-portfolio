@@ -1,0 +1,27 @@
+# Who and where. For a new website, change this file and content.toml.
+
+name = "Michael Natenzon"
+site = "www.michaelnatenzon.com"
+source = "https://github.com/MichaelNatenzon/michael-natenzon-portfolio"
+analytics = "G-SDEKWXGLEM"                # Google Analytics; empty = off
+
+# Other domains and names. The web server forwards them to the address above.
+forwards = ["michaelnatenzon.com", "themichaelnatenzon.com", "www.themichaelnatenzon.com"]
+
+# Old addresses on this site that lead somewhere else now.
+[redirects]
+"/plot-generator" = "/"
+
+[profiles]
+LinkedIn = "https://linkedin.com/in/michael-natenzon"
+GitHub = "https://github.com/MichaelNatenzon"
+
+# Facts for search engines and AI assistants (schema.org).
+[facts]
+job = "Staff Machine Learning Engineer"
+employer = "Gemini"
+schools = ["Johns Hopkins University"]
+topics = [
+  "Machine learning", "Artificial intelligence", "Data engineering", "Data science", "Fraud detection",
+  "Business intelligence", "SQL", "Python", "Looker", "Power BI",
+]

@@ -1,0 +1,168 @@
+/* The opening: name, portrait, statement and timeline.
+   Everything sits in one grid in normal flow, so nothing can overlap at any width. */
+
+#home { scroll-margin-top: var(--menu-height); }
+
+.opening {
+  position: relative;
+  --name-size: clamp(64px, 5.3vw, 84px);     /* the other sizes in the heading follow from this one */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 20vw, 290px);
+  grid-template-rows: auto 1fr;
+  column-gap: 40px;
+  width: min(90vw, 1180px);
+  margin: auto;
+  padding-top: clamp(20px, 5vh, 56px);
+  padding-bottom: 2px;
+}
+/* The divider */
+.opening::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #000; transform-origin: 0 50%; }
+.opening p, .opening h1 { margin: 0; font-weight: 400; }
+
+.heading { grid-area: 1 / 1; display: grid; align-content: start; }
+.my-name-is { grid-area: 1 / 1; font-size: calc(var(--name-size) * .36); line-height: 1.5; font-style: italic; }
+.greeting, .name { grid-area: 2 / 1; line-height: 1.12; white-space: nowrap; }
+.greeting { font-size: calc(var(--name-size) * .7); font-style: italic; }
+.name { font-size: var(--name-size); }
+.subtitle { grid-area: 3 / 1; padding-top: .35em; font-size: calc(var(--name-size) * .331); line-height: 1.3; }
+
+/* Large letters start a little to the right of their box. This puts the M and the D on the line of the text below. */
+.opening .name { margin-left: -.078em; }
+.opening .subtitle { margin-left: -.055em; }
+
+.portrait { grid-area: 1 / 2 / 3 / 3; position: relative; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+
+/* The statement and the timeline share one place: the first leaves before the second comes. */
+.statement {
+  grid-area: 2 / 1;
+  align-self: start;
+  padding-top: clamp(18px, 3vw, 44px);
+  font-size: clamp(22px, 3.1vw, 46px);
+  line-height: 1.35;
+}
+.statement span { display: block; }
+
+.timeline-window {
+  grid-area: 2 / 1;
+  align-self: end;
+  padding-top: clamp(52px, 5.6vw, 88px);
+  container-type: inline-size;
+}
+
+/* The text size follows the width of the column, so that each entry stays one bold line and
+   one plain line. On a small phone it stops at 13px, and the plain line wraps instead. */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(13px, 2.05cqi, 19px);
+  font-style: italic;
+  line-height: 1.4;
+  color: #454b5c;
+}
+.timeline li { padding-bottom: 1em; }
+.timeline p { font-size: max(.92em, 13px); text-wrap: pretty; }
+.timeline b { font-size: 1.06em; font-style: normal; font-weight: 600; color: var(--navy); }
+.timeline time { margin-left: .3em; font-size: .88em; font-style: normal; font-variant-numeric: lining-nums; color: #6b7286; }
+
+/* A promotion: the earlier title is pushed aside and shrinks, and the texts change place (moved by site.js). */
+.title { white-space: nowrap; }
+.texts { display: grid; }
+.texts p { grid-area: 1 / 1; }
+.before { visibility: hidden; }
+.current, .earlier { display: inline-block; }
+.earlier { margin-left: .7em; font-size: .8em; color: #6b7286; transform-origin: 0 75%; }    /* 75% is the line the letters stand on */
+.earlier b { color: inherit; }
+@container (max-width: 520px) { .repeated { font-size: 0; } }
+
+/* As wide as the divider above, with a little room on both sides. */
+.summary, .also { width: min(90vw, 1180px); margin: 0 auto; padding: 0 20px; text-align: center; line-height: 1.35; text-wrap: pretty; }
+.summary { padding-top: 34px; padding-bottom: 26px; font-size: clamp(17px, 2vw, 25px); }
+.also { padding-bottom: 34px; font-size: clamp(15px, 1.7vw, 21px); }
+.short-line { width: min(30%, 400px); margin: auto; padding-top: 24px; border-top: 1px solid #ececec; }
+
+
+/* ---------- The sequence, in seconds after the page opens ----------
+     0.2  "Hello,"                 4.8  divider, from left to right      12.4  first text below the divider
+     2.4  "My name is"             5.5  portrait                         13.6  short line, then the second text
+     3.0  first and last name      6.5  statement, line by line          15.8  timeline (moved by site.js)
+                                  11.4  subtitle
+   .passing marks what leaves again, at --leave. */
+
+@keyframes enter {
+  from { opacity: 0; transform: translate(var(--from-x, 0), var(--from-y, 0)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes leave {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate(var(--to-x, 0), var(--to-y, 0)); visibility: hidden; }
+}
+
+@keyframes wipe { from { transform: scaleX(0); } }
+
+.name, .subtitle, .portrait, .summary, .also { animation: enter .8s var(--enter) ease both; }
+.passing { animation: enter .8s var(--enter) ease both, leave .7s var(--leave) ease forwards; }
+
+.greeting { --enter: .2s; --leave: 1.6s; --from-x: 6px; --to-x: -6px; }
+.my-name-is { --enter: 2.4s; --leave: 4.8s; --from-y: -10px; }
+.name { --enter: 3s; }
+.name span { animation: enter .9s 3.9s ease both; }
+.opening::after { animation: wipe 1s 4.8s var(--ease-both) both; }
+.portrait { --enter: 5.5s; animation-duration: 1.2s; }
+.statement { --enter: 6.5s; --leave: 10.8s; --to-y: -16px; }
+.statement span { --from-x: -26px; animation: enter .9s 6.6s var(--ease-out) both; }
+.statement span:nth-child(2) { animation-delay: 7.6s; }
+.statement span:nth-child(3) { animation-delay: 8.6s; }
+.subtitle { --enter: 11.4s; --from-y: 8px; }
+.summary { --enter: 12.4s; --from-y: -10px; animation-duration: 1.1s; }
+.short-line { animation: wipe .9s 13.6s var(--ease-both) both; }
+.also { --enter: 14.1s; --from-y: -10px; animation-duration: 1.1s; }
+
+/* Without JavaScript the timeline fades in as a whole. */
+html:not(.js) .timeline li { animation: enter .8s 15.8s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .name, .name span, .subtitle, .portrait, .opening::after, .summary, .short-line, .also, html .timeline li { animation: none !important; }
+  .passing { display: none; }
+}
+
+
+/* ---------- Smaller screens ---------- */
+
+/* Phones and tablets: portrait beside the name, timeline across the full width. */
+@media (max-width: 999px) {
+  .opening {
+    --name-size: 7.2vw;
+    grid-template-columns: minmax(0, 1fr) 25vw;
+    column-gap: 16px;
+    width: auto;
+    margin: 0 24px;
+    padding-top: 18px;
+  }
+  .heading { min-height: 29vw; }
+  .portrait { grid-area: 1 / 2; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+  .portrait img { object-fit: cover; object-position: 50% 0; }
+  .statement, .timeline-window { grid-column: 1 / -1; }
+  .statement { font-size: 5.6vw; }
+  .timeline-window { padding-top: 40px; }
+  .summary, .also { width: auto; margin: 0 24px; padding-left: 8px; padding-right: 8px; }
+}
+
+@media (max-width: 599px) {
+  .opening { column-gap: 10px; margin: 0 18px; padding-top: 14px; }
+  .heading { min-height: 36vw; }
+  .my-name-is { font-size: 4.4vw; }
+  .subtitle { font-size: max(14px, 4.1vw); }
+  .statement { font-size: 6.2vw; }
+  .timeline-window { padding-top: 32px; }
+  .summary, .also { margin: 0 18px; }
+  .timeline { line-height: 1.38; }
+}
+
+/* Small laptops: a little tighter, so that the whole opening fits on the screen. */
+@media (min-width: 1000px) and (max-height: 720px) {
+  .opening { padding-top: 12px; }
+  .timeline-window { padding-top: 48px; }
+  .timeline li { padding-bottom: .8em; }
+}
