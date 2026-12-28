@@ -1,11 +1,5 @@
-/* The plain pages: "Check this site" and "Page not found". */
+/* The plain page "Page not found". */
 
 .page { max-width: 760px; min-height: calc(100vh - 160px); margin: auto; padding: 40px 24px 80px; font-size: 18px; line-height: 30px; }
 .page h1 { margin-bottom: 6px; font-size: 36px; }
-.page h2 { margin: 40px 0 10px; font-size: 24px; }
 .page a { text-decoration: underline; text-underline-offset: 3px; }
-.page code { font-size: 14px; overflow-wrap: anywhere; }
-.page pre { padding: 14px; overflow-x: auto; line-height: 22px; background: #f4f5f8; }
-.page button { padding: 12px 22px; font: inherit; color: #fff; background: var(--navy); border: 0; cursor: pointer; }
-.page output { display: block; margin-top: 16px; }
-.page-intro { margin-bottom: 30px; color: var(--muted); }

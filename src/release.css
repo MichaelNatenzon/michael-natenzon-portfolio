@@ -1,0 +1,47 @@
+/* "Signed release" in the footer, and the panel that opens above it (release.js). */
+
+.release { position: relative; display: inline-block; font-size: 13px; }
+.release button { padding: 4px 0; font: inherit; color: inherit; background: none; border: 0; cursor: help; }
+.release button > span { opacity: .85; }
+.release code { margin-left: .35em; padding-bottom: 1px; font-size: 12.5px; border-bottom: 1px dashed rgba(255, 255, 255, .6); }
+.release code:empty { display: none; }
+.release button:hover code, .release button[aria-expanded="true"] code { border-bottom-color: #fff; }
+
+.release-panel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  width: min(350px, 100vw - 32px);
+  padding: 16px 18px;
+  text-align: left;
+  line-height: 1.55;
+  color: #212529;
+  background: #fff;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .35);
+  transform: translateX(-50%);
+  animation: release-open .22s var(--ease-out);
+}
+.release-panel::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }     /* keeps it open on the way up */
+.release-panel p { margin: 0; }
+.release-panel a { display: inline; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.release-status { display: flex; align-items: center; gap: 9px; margin-bottom: 9px !important; font-size: 14px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+
+/* A ring that turns while checking, then a check mark or a cross. */
+.release-status i { flex: none; position: relative; width: 16px; height: 16px; border-radius: 50%; }
+[data-state="checking"] i { border: 2px solid #d5d9e3; border-top-color: var(--navy); animation: release-turn .8s linear infinite; }
+[data-state="good"] { color: #17703f; }
+[data-state="good"] i { background: #1c8a4e; }
+[data-state="good"] i::after { content: ""; position: absolute; left: 5.5px; top: 3px; width: 5px; height: 8px; border: solid #fff; border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); }
+[data-state="bad"] { color: #a3281f; }
+[data-state="bad"] i { background: #b93026; }
+[data-state="bad"] i::before, [data-state="bad"] i::after { content: ""; position: absolute; left: 4px; top: 7px; width: 8px; height: 2px; background: #fff; transform: rotate(45deg); }
+[data-state="bad"] i::after { transform: rotate(-45deg); }
+
+@keyframes release-turn { to { transform: rotate(1turn); } }
+@keyframes release-open { from { opacity: 0; transform: translate(-50%, 6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .release-panel { animation: none; }
+  [data-state="checking"] i { animation-duration: 3s; }
+}

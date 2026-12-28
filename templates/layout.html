@@ -38,7 +38,13 @@ $body
 <footer>
   <div>$rights © $year</div>
   <div><a href="mailto:$email?subject=Website%20Contact%20Form">$email</a></div>
-  <div class="verify-link"><a href="/verify/">Signed release: check this site</a></div>
+  <div class="release">
+    <button type="button" aria-expanded="false" aria-controls="release-panel"><span>$release_label</span><code></code></button>
+    <div class="release-panel" id="release-panel" hidden>
+      <p class="release-status" role="status"><i></i><span></span></p>
+      <p>$release_text <a href="$source/blob/main/SIGNED-RELEASES.md" target="_blank" rel="noreferrer">$release_more</a></p>
+    </div>
+  </div>
 </footer>
 
 </body>

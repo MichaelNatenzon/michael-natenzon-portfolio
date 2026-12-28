@@ -292,6 +292,13 @@ resume = "Resume"
 [footer]
 rights = "All Rights Reserved"
 email = "Michael@MichaelNatenzon.com"
+year = 2026      # fixed here, so that the same code always builds the same files
+
+# The panel that opens above "Signed release" at the bottom of the page.
+[release]
+label = "Signed release"
+text = "I sign every version of this site with a physical security key before it goes live, and the server refuses anything without that signature. Your browser checks that each file it received is exactly the one I signed, so even a one-letter change would show up here."
+more = "How this works"
 
 
 # ---------- Search results and link previews ----------

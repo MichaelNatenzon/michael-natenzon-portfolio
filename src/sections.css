@@ -178,7 +178,7 @@
   background: linear-gradient(var(--underline, var(--navy)) 0 0) 50% 100% / 0 1px no-repeat;
   transition: background-size .6s var(--ease-out);
 }
-.dark .document-link { --underline: var(--accent); }      /* navy would not show on navy */
+.dark .document-link { --underline: #fff; }      /* navy would not show on navy */
 .document-link a:hover, .profiles a:hover { background-size: 100% 1px; }
 
 .document-link:has(+ .profiles) { padding-bottom: 16px; }

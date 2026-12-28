@@ -15,7 +15,6 @@ import re
 import shutil
 import sys
 import tomllib
-from datetime import date
 from html import escape
 from pathlib import Path
 from string import Template
@@ -29,7 +28,7 @@ SETTINGS = tomllib.loads((ROOT / "settings.toml").read_text("utf8"))
 
 BASE = f"https://{SETTINGS['site']}"
 PORTRAIT = f"{BASE}/images/MichaelNatenzon.jpg"
-STYLES = ["base.css", "opening.css", "sections.css", "pages.css"]
+STYLES = ["base.css", "opening.css", "sections.css", "pages.css", "release.css"]
 
 
 # ---------- Helpers ----------
@@ -138,7 +137,7 @@ def person():
 def write_page(path, title, description, body, scripts, css, facts=None, indexed=True):
     url = BASE + path
     facts = facts or {"@type": "WebPage", "name": title, "url": url}
-    menu, footer = CONTENT["menu"], CONTENT["footer"]
+    menu, footer, release = CONTENT["menu"], CONTENT["footer"], CONTENT["release"]
     html = fill(
         "layout.html",
         title=escape(title),
@@ -155,8 +154,12 @@ def write_page(path, title, description, body, scripts, css, facts=None, indexed
         menu_resume=escape(menu["resume"]),
         resume_url=document("resume"),
         rights=escape(footer["rights"]),
-        year=date.today().year,
+        year=footer["year"],
         email=footer["email"],
+        release_label=escape(release["label"]),
+        release_text=escape(release["text"]),
+        release_more=escape(release["more"]),
+        source=SETTINGS["source"],
         body=body,
     )
     write(WWW / path.lstrip("/") / "index.html" if path.endswith("/") else WWW / path.lstrip("/"), html)
@@ -204,7 +207,8 @@ def build_www():
         return f'<script src="{address}" {attributes}></script>'
 
     css = write_versioned("style.css", b"\n".join((ROOT / "src" / name).read_bytes() for name in STYLES))
-    scripts = [script("site.js", "defer")]
+    keys = re.findall(r"^[^#].*?sk-ssh-ed25519@openssh\.com (\S+)", (ROOT / "signers").read_text("utf8"), re.M)
+    scripts = [script("site.js", "defer"), script("release.js", f'defer data-keys="{" ".join(keys)}"')]
     if SETTINGS["analytics"]:
         tag = SETTINGS["analytics"]
         scripts += [f'<script async src="https://www.googletagmanager.com/gtag/js?id={tag}"></script>',
@@ -213,17 +217,13 @@ def build_www():
     name, search = SETTINGS["name"], CONTENT["search"]
     write_page("/", search["title"], search["description"], home_page(), scripts, css,
                facts={"@type": "ProfilePage", "url": f"{BASE}/", "mainEntity": person()})
-    write_page("/verify/", f"Check this site | {name}",
-               "How the files of this website are signed, and how to check them yourself.",
-               fill("verify.html", base=BASE, source=SETTINGS["source"]),
-               scripts + [script("verify.js", "defer")], css)
     write_page("/404.html", f"Page not found | {name}", "This page does not exist.",
                fill("404.html"), scripts, css, indexed=False)
 
     write(WWW / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(WWW / "sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          f"<url><loc>{BASE}/</loc></url>\n<url><loc>{BASE}/verify/</loc></url>\n</urlset>\n")
+          f"<url><loc>{BASE}/</loc></url>\n</urlset>\n")
     write(WWW / "manifest.json", json.dumps({
         "name": name, "short_name": name, "start_url": "/", "display": "standalone",
         "background_color": "#fff", "theme_color": "#12162b",
@@ -278,8 +278,8 @@ def problems():
 
 def write_manifest():
     """One line per file: hash and name. This list is what gets signed."""
-    files = sorted(file for file in RELEASE.rglob("*") if file.is_file())
-    lines = [f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.relative_to(RELEASE).as_posix()}\n" for file in files]
+    files = sorted((file.relative_to(RELEASE).as_posix(), file) for file in RELEASE.rglob("*") if file.is_file())
+    lines = [f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {name}\n" for name, file in files]
     write(RELEASE / "MANIFEST.sha256", "".join(lines))
     write(WWW / "release/MANIFEST.sha256", "".join(lines))
     return len(files)

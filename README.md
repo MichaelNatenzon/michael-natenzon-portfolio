@@ -1,61 +1,24 @@
-# michaelnatenzon.com
+# Hello, and welcome
 
-The code behind [my website](https://www.michaelnatenzon.com): plain HTML, CSS and JavaScript,
-put together by one Python script. No framework, no packages, no database, nothing running on
-the server but a web server handing out files.
+This is the code behind my portfolio, [michaelnatenzon.com](https://www.michaelnatenzon.com).
+I'm Michael, a Staff Machine Learning Engineer working on fraud prevention.
+Everything that makes up the website is here, so have a look around.
 
-## Build it
+It is plain HTML, CSS and JavaScript, put together by one Python script. There is no framework,
+no database and nothing to install.
 
-```
-python3 build.py                                 # needs Python 3.11 or newer, nothing to install
-python3 -m http.server -d release/www            # then open http://localhost:8000
-```
+## Good places to start
 
-## Where things are
+- [`content.toml`](content.toml): all the text on the website, in one file
+- [`src/site.js`](src/site.js): the opening animation and the sections that unfold
+- [`build.py`](build.py): turns the text, templates and styles into the finished website
+- [`server/`](server): takes a clean Linux server to a secured, live website with one command
 
-| Path | What it is |
-|---|---|
-| `content.toml` | All the text on the site |
-| `settings.toml` | Name, domains, profiles, analytics |
-| `templates/` | The HTML of each page |
-| `src/` | Styles, one file per area of the page, and the scripts |
-| `assets/` | Images, documents, icons, font |
-| `pages/` | Custom pages with their own scripts and styles |
-| `build.py` | Turns all of the above into `release/` |
-| `signers` | The public keys that may sign a release |
-| `run.sh`, `server/` | Turn a clean Debian server into this website |
+## Is the live website really this code?
 
-To use it for another website, change `content.toml`, `settings.toml` and `assets/`.
+You can check. At the bottom of [the website](https://www.michaelnatenzon.com), hover over the short code
+next to "Signed release". Your browser then compares every file it received with the version I signed
+using a physical security key.
 
-## Put it live
-
-1. **Sign the release** with the hardware key. Only a touch on the key makes a valid signature:
-   ```
-   ssh-keygen -Y sign -f ~/.ssh/site_signing -n site-release release/MANIFEST.sha256
-   ```
-2. **Copy this folder** to the server.
-3. **Run one command** there: `sudo sh run.sh`. For later updates: `sudo site-update <folder>`
-
-The first thing that runs is `server/update.sh`: it checks the signature and every file, scripts included.
-The server keeps this checker and the keys from the first run, so later folders cannot bring their own.
-Then comes `server/lockdown.sh`: security updates (daily after that), SSH with keys only, a firewall
-that lets in SSH and the website, and a sandbox around nginx. It asks for a second login before it keeps the
-SSH and firewall changes, and undoes them without one. Last, `server/deploy.sh` gets the certificate and goes live. If anything is wrong it stops, and the website
-that was there stays up.
-
-For your own server, change `settings.toml`, `signers`, `server/server.conf` and `server/login_keys`,
-then build and sign.
-Another website on the same server is another copy of this folder.
-
-## How it works
-
-- **The build** fills the templates with the text and writes the website to `release/www`.
-  It stops with a message if a link is broken or a page would break the server's security rules.
-- **Security by leaving things out.** No inline code and no scripts from elsewhere, with Google Analytics
-  as the one exception, so the server can send a strict Content Security Policy.
-- **Every release lists its files and is signed.** `MANIFEST.sha256` holds the hash of each one, and
-  [this page](https://www.michaelnatenzon.com/verify/) checks the live site against it in your browser.
-- **It works without JavaScript**, with a keyboard, and with animations turned off.
-
-The font is [Raleway](https://github.com/googlefonts/raleway), under the
-[SIL Open Font License](assets/fonts/OFL.txt).
+[How the signing works](SIGNED-RELEASES.md) explains what that proves, what it doesn't,
+and how to compare the website with this repository yourself.
